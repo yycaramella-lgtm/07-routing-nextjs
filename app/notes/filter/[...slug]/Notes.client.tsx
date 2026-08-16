@@ -17,7 +17,11 @@ import SearchBox from '@/components/SearchBox/SearchBox';
 
 import css from '@/components/Notes/Notes.module.css';
 
-const NotesClient = () => {
+type Props = {
+  tag?: string;
+};
+
+const NotesClient = ({ tag }: Props) => {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -29,12 +33,13 @@ const NotesClient = () => {
     error,
     isFetching,
   } = useQuery({
-    queryKey: ['notes', page, search],
+    queryKey: ['notes', { page, search, tag }],
     queryFn: () =>
       fetchNotes({
         page,
         perPage: 12,
         search,
+        tag,
       }),
     placeholderData: keepPreviousData,
   });
